@@ -1,0 +1,68 @@
+{
+    "name": "getweevr-site",
+
+    // Keep the Node major in step with .nvmrc, which CI reads.
+    "image": "mcr.microsoft.com/devcontainers/typescript-node:24-bookworm",
+
+    // Rootless podman maps the host user to container root by default, so the
+    // workspace bind mount appears owned by root and node (UID 1000) can't write
+    // to it. keep-id maps the host UID straight through.
+    "runArgs": [
+        "--userns=keep-id"
+    ],
+
+    "features": {
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        "ghcr.io/jsburckhardt/devcontainer-features/uv:1": {},
+        "ghcr.io/devcontainers-extra/features/actionlint:1": {},
+        "ghcr.io/devcontainers-extra/features/shellcheck:1": {}
+    },
+
+    // Sign-ins live on volumes so they survive rebuilds. node_modules is a volume
+    // because installs through a Windows bind mount are slow.
+    "mounts": [
+        "source=getweevr-site-gh-${devcontainerId},target=/home/node/.config/gh,type=volume",
+        "source=getweevr-site-claude-${devcontainerId},target=/home/node/.claude,type=volume",
+        "source=getweevr-site-node-modules-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume"
+    ],
+
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/home/node/.claude"
+    },
+
+    // Runs in order: the volumes start out owned by root, and the later steps
+    // write to them.
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+    // The .gitconfig copied in from a Windows host names gh.exe as the credential
+    // helper, which can't run here. Point git at the container's gh instead.
+    "postAttachCommand": "gh auth setup-git 2>/dev/null || true",
+
+    "forwardPorts": [3000, 8787],
+    "portsAttributes": {
+        "3000": {
+            "label": "Docusaurus",
+            "onAutoForward": "notify"
+        },
+        "8787": {
+            "label": "Wrangler",
+            "onAutoForward": "notify"
+        }
+    },
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "unifiedjs.vscode-mdx",
+                "davidanson.vscode-markdownlint",
+                "streetsidesoftware.code-spell-checker",
+                "redhat.vscode-yaml",
+                "EditorConfig.EditorConfig",
+                "github.vscode-pull-request-github",
+                "github.vscode-github-actions"
+            ]
+        }
+    },
+
+    "remoteUser": "node"
+}

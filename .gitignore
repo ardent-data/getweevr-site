@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Docusaurus
+.docusaurus/
+build/
+
+# Wrangler
+.wrangler/
+.dev.vars*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and caches
+*.log
+*.tsbuildinfo
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

@@ -10,6 +10,20 @@
     "packages/*",
     "sites/*"
   ],
+  "scripts": {
+    "start": "npm run start --workspace=@getweevr/docs --",
+    "build": "npm run build --workspace=@getweevr/docs --",
+    "serve": "npm run serve --workspace=@getweevr/docs --",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "overrides": {
+    "react": "~19.2.0",
+    "react-dom": "~19.2.0"
+  },
+  "allowScripts": {
+    "@swc/core": false,
+    "core-js": false
+  },
   "engines": {
     "node": ">=24 <25"
   },

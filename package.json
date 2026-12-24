@@ -22,7 +22,8 @@
   },
   "allowScripts": {
     "@swc/core": false,
-    "core-js": false
+    "core-js": false,
+    "fsevents": false
   },
   "engines": {
     "node": ">=24 <25"

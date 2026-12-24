@@ -28,6 +28,7 @@ const config: Config = {
 
   presets: [['classic', {docs: false} satisfies Preset.Options]],
   plugins: [component('engine')],
+  themes: ['@getweevr/theme'],
 
   themeConfig: {
     colorMode: {respectPrefersColorScheme: true},

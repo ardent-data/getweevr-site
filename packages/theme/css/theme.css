@@ -31,3 +31,13 @@
   --ifm-color-primary-lighter: #b8d3f6;
   --ifm-color-primary-lightest: #e6f0fc;
 }
+
+.wv-availability {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  background: var(--wv-color-badge-bg);
+  color: var(--wv-color-badge-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}

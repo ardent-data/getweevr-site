@@ -8,12 +8,11 @@
     "typecheck": "tsc"
   },
   "peerDependencies": {
-    "@docusaurus/plugin-content-docs": "3.10.2",
-    "@docusaurus/theme-classic": "3.10.2",
     "react": "~19.2.0"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/plugin-content-docs": "3.10.2",
     "@docusaurus/theme-classic": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",

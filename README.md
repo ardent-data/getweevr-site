@@ -57,8 +57,8 @@ the build.
 
 ## Drafts
 
-An unfinished page can be merged to `main` without being published. Set one of these in the page's or
-blog post's frontmatter:
+To merge an unfinished page or blog post to `main` without publishing it, set `draft: true` in its
+frontmatter. `unlisted: true` does publish the page, but doesn't list it anywhere:
 
 | Frontmatter | Effect |
 |---|---|

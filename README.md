@@ -43,6 +43,18 @@ Each component's docs are written in that component's own repo. A release replac
 - [ardent-data/weevr](https://github.com/ardent-data/weevr) for the engine
 - [ardent-data/weevr-cli](https://github.com/ardent-data/weevr-cli) for the CLI
 
+### Marking Workload-only content
+
+Unmarked docs apply to the open source version. To show a "Workload only" badge:
+
+- **On a whole docs page:** add `availability: workload` to its frontmatter. Blog posts and other
+  pages ignore this key without an error.
+- **On part of a page, or in a blog post:** use `<Availability level="workload" />`. No import is
+  needed.
+
+`workload` is the only level. Any other level in the component or in a docs page's frontmatter fails
+the build.
+
 ## License
 
 [Apache License 2.0](LICENSE)

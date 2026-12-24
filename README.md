@@ -14,10 +14,31 @@ the tools the project uses, and installs the npm dependencies when it's created.
 
 To work without the container, use the Node version in `.nvmrc` and run `npm ci`.
 
+Run these from the repo root:
+
+| Command | What it does |
+|---|---|
+| `npm start` | Serve the docs site on <http://localhost:3000> and reload on changes |
+| `npm run build` | Build the docs site; broken links, anchors and images fail the build |
+| `npm run serve` | Serve the last build |
+| `npm run typecheck` | Type-check every package |
+
+If `npm start` doesn't notice your edits, which happens when the repo is on a Windows drive, use
+`npm start -- --poll 1000`.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `sites/docs` | The docs site and blog, built with [Docusaurus](https://docusaurus.io/) |
+| `sites/www` | Reserved for a future site |
+| `packages/theme` | Colors and components shared by the sites |
+| `content/<component>` | Each component's docs |
+
 ## Component docs
 
-Each component's docs are written in that component's own repo and copied here on release. Please
-send fixes to the source repo:
+Each component's docs are written in that component's own repo. A release replaces everything in
+`content/<component>/` here, so please send fixes to the source repo:
 
 - [ardent-data/weevr](https://github.com/ardent-data/weevr) for the engine
 - [ardent-data/weevr-cli](https://github.com/ardent-data/weevr-cli) for the CLI

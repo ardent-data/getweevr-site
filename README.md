@@ -14,13 +14,46 @@ the tools the project uses, and installs the npm dependencies when it's created.
 
 To work without the container, use the Node version in `.nvmrc` and run `npm ci`.
 
+Run these from the repo root:
+
+| Command | What it does |
+|---|---|
+| `npm start` | Serve the docs site on <http://localhost:3000> and reload on changes |
+| `npm run build` | Build the docs site; broken links, anchors and images fail the build |
+| `npm run serve` | Serve the last build |
+| `npm run typecheck` | Type-check every package |
+
+If `npm start` doesn't notice your edits, which happens when the repo is on a Windows drive, use
+`npm start -- --poll 1000`.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `sites/docs` | The docs site and blog, built with [Docusaurus](https://docusaurus.io/) |
+| `sites/www` | Reserved for a future site |
+| `packages/theme` | Colors and components shared by the sites |
+| `content/<component>` | Each component's docs |
+
 ## Component docs
 
-Each component's docs are written in that component's own repo and copied here on release. Please
-send fixes to the source repo:
+Each component's docs are written in that component's own repo. A release replaces everything in
+`content/<component>/` here, so please send fixes to the source repo:
 
 - [ardent-data/weevr](https://github.com/ardent-data/weevr) for the engine
 - [ardent-data/weevr-cli](https://github.com/ardent-data/weevr-cli) for the CLI
+
+### Marking Workload-only content
+
+Unmarked docs apply to the open source version. To show a "Workload only" badge:
+
+- **On a whole docs page:** add `availability: workload` to its frontmatter. Blog posts and other
+  pages ignore this key without an error.
+- **On part of a page, or in a blog post:** use `<Availability level="workload" />`. No import is
+  needed.
+
+`workload` is the only level. Any other level in the component or in a docs page's frontmatter fails
+the build.
 
 ## License
 

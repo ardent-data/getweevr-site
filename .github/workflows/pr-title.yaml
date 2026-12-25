@@ -1,0 +1,31 @@
+name: PR Title
+
+# The title becomes the commit message on main when the PR is squash-merged.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  # Required by the main ruleset under this name.
+  pr-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          pattern='^(feat|fix|refactor|test|ci|chore)\([a-z0-9-]+\)!?: [^ ]'
+          if ! [[ $TITLE =~ $pattern ]]; then
+            echo "::error::Use 'type(scope): description' as the PR title. Types: feat, fix, refactor, test, ci, chore."
+            exit 1
+          fi
+          # Dependabot writes its own titles, and some are longer.
+          if [[ $AUTHOR != 'dependabot[bot]' && ${#TITLE} -ge 70 ]]; then
+            echo "::error::The PR title has ${#TITLE} characters. Keep it under 70."
+            exit 1
+          fi

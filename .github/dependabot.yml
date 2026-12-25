@@ -1,0 +1,53 @@
+version: 2
+updates:
+  # Covers every workspace (root package-lock.json).
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Keep the ranges in package.json unless a new version falls outside them.
+    versioning-strategy: "increase-if-necessary"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      # Docusaurus packages only work together at one version.
+      docusaurus:
+        patterns: ["@docusaurus/*"]
+      docusaurus-security:
+        applies-to: security-updates
+        patterns: ["@docusaurus/*"]
+      npm-minor-patch:
+        exclude-patterns: ["@docusaurus/*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # React stays on the version pinned in the root package.json overrides; move it by hand.
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Follows the Node major in .nvmrc.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+
+  # Updates the features only. Change the image tag by hand, together with .nvmrc.
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      devcontainer-features:
+        patterns: ["*"]
